@@ -1,4 +1,5 @@
-import CryptoJS from "crypto-js";
+import AES from "crypto-js/aes";
+import encUtf8 from "crypto-js/enc-utf8";
 import LZString from "lz-string";
 
 type SerializableData = string | number | boolean | null | SerializableArray | SerializableObject;
@@ -15,7 +16,7 @@ class Util {
     static encrypt(data: SerializableData): string {
         const jsonString = JSON.stringify(data);
 
-        return CryptoJS.AES.encrypt(jsonString, this.SECRET_KEY).toString();
+        return AES.encrypt(jsonString, this.SECRET_KEY).toString();
     }
 
     /**
@@ -23,8 +24,8 @@ class Util {
      * @param data
      */
     static decrypt<T extends SerializableData>(data: string): T {
-        const bytes = CryptoJS.AES.decrypt(data, this.SECRET_KEY);
-        return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+        const bytes = AES.decrypt(data, this.SECRET_KEY);
+        return JSON.parse(bytes.toString(encUtf8));
     }
 
     /**
