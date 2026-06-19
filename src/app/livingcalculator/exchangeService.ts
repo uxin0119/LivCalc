@@ -1,5 +1,3 @@
-import axios from "axios";
-
 export interface ExchangeRate {
     USD: number;
     JPY: number;
@@ -17,9 +15,10 @@ export class ExchangeService {
         }
 
         try {
-            const response = await axios.get('/api/exchange');
-            if (response.data && response.data.rates) {
-                this.rates = response.data.rates;
+            const response = await fetch('/api/exchange');
+            const data = await response.json();
+            if (data && data.rates) {
+                this.rates = data.rates;
                 this.lastFetch = Date.now();
                 return this.rates!;
             }
